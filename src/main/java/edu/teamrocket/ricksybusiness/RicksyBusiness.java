@@ -23,7 +23,7 @@
  * en la tarjeta del invitado/a el coste de ambos servicios. 
  */
 
-package edu.teamrocket.ricksybussiness;
+package edu.teamrocket.ricksybusiness;
 
 public class RicksyBusiness {
     
