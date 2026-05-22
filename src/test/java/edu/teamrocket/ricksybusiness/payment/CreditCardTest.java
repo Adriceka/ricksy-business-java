@@ -1,0 +1,45 @@
+package edu.teamrocket.ricksybusiness.payment;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach; 
+
+
+public class CreditCardTest {
+
+    private PaymentMethod card = null;
+
+    @BeforeEach 
+    public void setupCard() {
+        card = new CreditCard("Abradolf Lincler", "4916119711304546");
+        assertNotNull(card, "CreditCard creada"); 
+    }
+
+    @Test 
+    public void constructorTest() {  
+        assertNotNull(card, "CreditCard creada"); 
+        assertEquals("4916119711304546", card.number());
+    }
+
+    @Test
+    public void payTestOK() {
+        assertTrue(card.pay(2999.0));
+        assertEquals(1.0, card.credit(), 0);
+    }
+
+    @Test
+    public void payTestNOTOKZERO() {
+        assertFalse(card.pay(3000.1)); 
+        assertEquals(3000, card.credit(), 0.1);
+    }
+
+    @Test
+    public void payTestNOTOK() {
+        assertFalse(card.pay(4000));
+        assertEquals(3000, card.credit(), 0);
+    }
+}

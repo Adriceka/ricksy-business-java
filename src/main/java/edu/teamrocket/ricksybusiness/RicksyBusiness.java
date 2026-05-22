@@ -25,6 +25,7 @@
 
 package edu.teamrocket.ricksybusiness;
 
+
 public class RicksyBusiness {
     
     public static void main(String[] args) {
